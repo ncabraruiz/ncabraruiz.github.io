@@ -13,7 +13,7 @@ const publications = [
     id: 2,
     title: "Forced Displacement, the Perpetuation of Autocratic Leaders, and Development in Origin Countries",
     authors: "Cabra-Ruiz, N., Rozo, S. V., Sviatschi, M. M.",
-    publication: "<b>National Bureau of Economic Research</b>, Working Paper No. w33131 (2024)",
+    publication: "<b>National Bureau of Economic Research</b>, Working Paper No. 33131 (2024). Under review",
     date: "2024-01-01",
     type: "working_paper",
     link: "https://www.nber.org/papers/w33131",
@@ -102,7 +102,7 @@ const publications = [
   {
     id: 11,
     title: "Organized Crime and Development",
-    authors: "Cabra-Ruiz, N., Sviatschi, M. M., Tobón, S.",
+    authors: "Sviatschi, M. M., Tobón, S., Cabra-Ruiz, N.",
     publication: "<b>VoxDevLit</b>, Volume 17, Issue 1 (2025)",
     date: "2025-01-01",
     type: "other",
@@ -137,6 +137,56 @@ const publications = [
     date: "2023-01-01",
     type: "other",
     link: null,
+    dataset: null
+  },
+  {
+    id: 15,
+    title: "Organized Crime and Violence",
+    authors: "Sviatschi, M. M., Tobón, S., Cabra-Ruiz, N.",
+    publication: "<b>Annual Review of Economics</b>, Vol. 19 (2027). Forthcoming",
+    date: "2027-01-01",
+    type: "publication",
+    link: null,
+    dataset: null
+  },
+  {
+    id: 16,
+    title: "Firm Responses to Corporate Human Rights Controversies: An Awareness, Motivation, and Capability Perspective",
+    authors: "Olsen, T. D., Rehbein, K., Cabra-Ruiz, N., Snelson-Powell, A., Westermann-Behaylo, M.",
+    publication: "Under review",
+    date: "2026-06-01",
+    type: "working_paper",
+    link: null,
+    dataset: null
+  },
+  {
+    id: 17,
+    title: "The Colombian Politicians Archive: 1958-2022",
+    authors: "Agudelo, J. F., Cabra-Ruiz, N., Torres, S.",
+    publication: "<b>Documentos CEDE</b> 2026-54 (2026). Dataset forthcoming in Datos CEDE",
+    date: "2026-01-01",
+    type: "working_paper",
+    link: "https://ideas.repec.org/p/col/000089/023796.html",
+    dataset: null
+  },
+  {
+    id: 18,
+    title: "Riqueza y desigualdad en Colombia, siglo XIX",
+    authors: "Cabra-Ruiz, N., Robles-Baez, C.",
+    publication: "Book chapter in M. I. Moraes & R. Almico (Eds.), <b>Colección Historia Económica de América Latina</b>, EdUFF / Hucitec. Forthcoming",
+    date: "2026-03-01",
+    type: "publication",
+    link: null,
+    dataset: null
+  },
+  {
+    id: 19,
+    title: "The Complex Link between Migration and Organized Crime in Latin America and the Caribbean",
+    authors: "Vargas, J., Sviatschi, M. M., Cabra-Ruiz, N.",
+    publication: "<b>Organized Against Crime Network</b>, Policy Document Series (2025)",
+    date: "2025-06-01",
+    type: "other",
+    link: "https://ideas.repec.org/p/osf/socarx/p4b5w_v1.html",
     dataset: null
   }
 ];
