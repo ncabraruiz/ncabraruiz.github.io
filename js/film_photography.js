@@ -17,7 +17,7 @@ const collections = [
         "id": 9,
         "cover_path": "photos/Darien/DARIEN/4869 (35).jpg",
         "year": "2021",
-        "name": "Urabá"
+        "name": "Darién"
     },
 
     {
