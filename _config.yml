@@ -1,0 +1,8 @@
+# Files listed here stay in the repository but are NOT published online.
+# To bring back Film Photography: delete this list and uncomment the
+# "HIDDEN" menu links in the .html files.
+exclude:
+  - film_photography.html
+  - js/film_photography.js
+  - photos
+  - cover

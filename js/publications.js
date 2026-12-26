@@ -27,7 +27,8 @@ const publications = [
     date: "2023-01-01",
     type: "working_paper",
     link: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4640151",
-    dataset: "https://datahub.uniandes.edu.co/dataset.xhtml?persistentId=doi:10.57924/XNHDBQ"
+    dataset: "https://datahub.uniandes.edu.co/dataset.xhtml?persistentId=doi:10.57924/XNHDBQ",
+    is_dataset: true
   },
   {
     id: 4,
@@ -163,11 +164,12 @@ const publications = [
     id: 17,
     title: "The Colombian Politicians Archive: 1958-2022",
     authors: "Agudelo, J. F., Cabra-Ruiz, N., Torres, S.",
-    publication: "<b>Documentos CEDE</b> 2026-54 (2026). Dataset forthcoming in Datos CEDE",
+    publication: "<b>Documentos CEDE</b> 2026-54 (2026)",
     date: "2026-01-01",
     type: "working_paper",
     link: "https://ideas.repec.org/p/col/000089/023796.html",
-    dataset: null
+    dataset: "https://datahub.uniandes.edu.co/dataset.xhtml?persistentId=doi:10.71590/TY2LEG",
+    is_dataset: true
   },
   {
     id: 18,
@@ -203,7 +205,6 @@ let activeFilter = null;
 const iconByType = {
     publication: "book",
     working_paper: "edit_note",
-    press: "newspaper",
     other: "content_copy"
 };
 
@@ -225,7 +226,12 @@ function renderPublications(data) {
 
         wrapper.style = " padding: 10px; "
 
-        const icon = iconByType[pub.type] || "description";
+        const icon = activeFilter === "dataset" ? "storage" : (iconByType[pub.type] || "description");
+
+        // Text links shown below each dataset: the data and its working paper
+        const datasetLinks = [];
+        if (pub.is_dataset && pub.dataset) datasetLinks.push(`<a href="${pub.dataset}" target="_blank">Dataset</a>`);
+        if (pub.is_dataset && pub.link) datasetLinks.push(`<a href="${pub.link}" target="_blank">Working Paper</a>`);
 
         wrapper.innerHTML = `
             <div class="paper-container" data-date="${pub.date}">
@@ -264,6 +270,7 @@ function renderPublications(data) {
                     <div class="paper-meta">
                         <h5>${pub.authors}</h5>
                         <h5>${pub.publication}</h5>
+                        ${datasetLinks.length ? `<h5>${datasetLinks.join(" | ")}</h5>` : ''}
                     </div>
                 </div>
             </div>
@@ -276,7 +283,7 @@ function updateIcons(){
     document.getElementById('all_icon').classList.remove('option_selected')
     document.getElementById('publications_icon').classList.remove('option_selected')
     document.getElementById('working_papers_icon').classList.remove('option_selected')
-    document.getElementById('press_icon').classList.remove('option_selected')
+    document.getElementById('datasets_icon').classList.remove('option_selected')
     document.getElementById('others_icon').classList.remove('option_selected')
     document.getElementById('order_by').classList.remove('option_selected')
 
@@ -288,8 +295,8 @@ function updateIcons(){
         document.getElementById('publications_icon').classList.add('option_selected')
     else if(activeFilter=="working_paper")
         document.getElementById('working_papers_icon').classList.add('option_selected')
-    else if(activeFilter=="press")
-        document.getElementById('press_icon').classList.add('option_selected')
+    else if(activeFilter=="dataset")
+        document.getElementById('datasets_icon').classList.add('option_selected')
     else if(activeFilter=="other")
         document.getElementById('others_icon').classList.add('option_selected')
     else
@@ -315,7 +322,10 @@ function applyFiltersAndSorting() {
     currentData = [...originalData];
 
     if (activeFilter) {
-        currentData = currentData.filter(pub => pub.type === activeFilter);
+        // Datasets also have a working paper, so they show up under both buttons
+        currentData = currentData.filter(pub =>
+            activeFilter === "dataset" ? pub.is_dataset : pub.type === activeFilter
+        );
     }
 
     if (sortByTitle) {
